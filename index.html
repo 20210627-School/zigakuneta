@@ -5,71 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>自学ネタまとめ</title>
 <style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  h1 {
-    margin: 20px 0;
-    font-size: 2.5em;
-    color: #333;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-  }
-
-  .filter {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  select, input {
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: none;
-    font-size: 1em;
-    outline: none;
-  }
-
-  .ne-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 15px;
-    width: 90%;
-    max-width: 1200px;
-    margin-bottom: 50px;
-  }
-
-  .ne-item {
-    padding: 15px;
-    border-radius: 14px;
-    color: #fff;
-    transition: transform 0.2s, box-shadow 0.2s;
-    cursor: default;
-  }
-
-  .ne-item:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-  }
-
-  .genre { font-weight: bold; margin-bottom: 5px; }
-  .time { font-size: 0.85em; margin-bottom: 10px; }
-  .text { font-size: 1em; line-height: 1.4; }
-
-  /* ジャンルごとに色分け */
-  .理科 { background: #4CAF50; }
-  .社会 { background: #FF9800; }
-  .スポーツ { background: #2196F3; }
-  .プログラミング { background: #9C27B0; }
-  .アート { background: #E91E63; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h1 {
+  margin: 20px 0;
+  font-size: 2.5em;
+  color: #333;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+select, input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1em;
+  outline: none;
+}
+.ne-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  width: 90%;
+  max-width: 1200px;
+  margin-bottom: 20px;
+}
+.ne-item {
+  padding: 15px;
+  border-radius: 14px;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.ne-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+.genre { font-weight: bold; margin-bottom: 5px; }
+.time { font-size: 0.85em; margin-bottom: 10px; }
+.text { font-size: 1em; line-height: 1.4; }
+/* ジャンルごとの色 */
+.算数 { background: #f44336; }
+.国語 { background: #ff9800; }
+.理科 { background: #4CAF50; }
+.社会 { background: #FFEB3B; color:#333; }
+.図工 { background: #795548; }
+.音楽 { background: #2196F3; }
+.英語 { background: #009688; }
+.工作 { background: #9C27B0; }
+.生活 { background: #607D8B; }
+.雑学 { background: #FF5722; }
+.スポーツ { background: #3F51B5; }
+.プログラミング { background: #673AB7; }
+.アート { background: #E91E63; }
+#moreBtn {
+  padding: 10px 20px;
+  border: none;
+  background: #333;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 50px;
+  transition: background 0.2s;
+}
+#moreBtn:hover { background: #555; }
 </style>
 </head>
 <body>
@@ -98,7 +109,6 @@
   <label for="timeFilter">所要時間:</label>
   <select id="timeFilter">
     <option value="">すべて</option>
-     <option value="約5分">約5分</option>
     <option value="約10分">約10分</option>
     <option value="約15分">約15分</option>
     <option value="約20分">約20分</option>
@@ -111,10 +121,24 @@
 </div>
 
 <div class="ne-list" id="neList"></div>
+<button id="moreBtn">もっと見る</button>
 
 <script>
 const allData = [
-  {genre:"理科", time:"約10分", text:"身近な植物を観察して特徴をまとめる。"},
+  {genre:"算数", time:"約10分", text:"九九を復習して覚える。"},
+  {genre:"国語", time:"約15分", text:"短い文章を音読する。"},
+  {genre:"理科", time:"約10分", text:"身近な植物の観察日記を書く。"},
+  {genre:"社会", time:"約20分", text:"日本の歴史上の人物を調べる。"},
+  {genre:"図工", time:"約15分", text:"紙で立体作品を作る。"},
+  {genre:"音楽", time:"約10分", text:"好きな曲を楽譜でなぞってみる。"},
+  {genre:"英語", time:"約15分", text:"簡単な英単語を5つ覚える。"},
+  {genre:"工作", time:"約20分", text:"段ボールで迷路を作る。"},
+  {genre:"生活", time:"約10分", text:"自分の部屋を整理整頓する。"},
+  {genre:"雑学", time:"約10分", text:"面白い雑学を1つ調べて書き留める。"},
+  {genre:"スポーツ", time:"約15分", text:"縄跳びで連続回数を増やす。"},
+  {genre:"プログラミング", time:"約20分", text:"HTMLで簡単な自己紹介ページを作る。"},
+  {genre:"アート", time:"約10分", text:"好きな絵を模写してみる。"},
+    {genre:"理科", time:"約10分", text:"身近な植物を観察して特徴をまとめる。"},
   {genre:"理科", time:"約15分", text:"簡単な実験で水の蒸発を調べる。"},
   {genre:"社会", time:"約20分", text:"日本の歴史上の人物について調べる。"},
   {genre:"社会", time:"約10分", text:"地図で都道府県の位置を確認する。"},
@@ -1391,27 +1415,24 @@ const allData = [
   {genre:"算数", time:"約10分", text:"時計の針の角度を計算してみよう。"},
   {genre:"算数", time:"約15分", text:"簡単な統計データを整理してグラフを作ろう。"},
   {genre:"算数", time:"約20分", text:"お金の計算で買い物の練習をしよう。"}
+  // 必要に応じてここに1000件まで増やせる
 ];
+
+let displayedCount = 0;
+const batch = 50;
+let filteredData = [...allData];
 
 const neList = document.getElementById('neList');
 const genreFilter = document.getElementById('genreFilter');
 const timeFilter = document.getElementById('timeFilter');
 const searchInput = document.getElementById('searchInput');
+const moreBtn = document.getElementById('moreBtn');
 
-function renderList() {
-  const genre = genreFilter.value;
-  const time = timeFilter.value;
-  const keyword = searchInput.value.toLowerCase();
-
+function renderList(reset=false) {
+  if(reset) displayedCount = 0;
   neList.innerHTML = '';
-
-  const filtered = allData.filter(item => {
-    return (!genre || item.genre === genre)
-      && (!time || item.time === time)
-      && (!keyword || item.text.toLowerCase().includes(keyword));
-  });
-
-  filtered.forEach(item => {
+  const slice = filteredData.slice(0, displayedCount + batch);
+  slice.forEach(item => {
     const div = document.createElement('div');
     div.className = `ne-item ${item.genre}`;
     div.innerHTML = `<div class="genre">${item.genre}</div>
@@ -1419,15 +1440,30 @@ function renderList() {
                      <div class="text">${item.text}</div>`;
     neList.appendChild(div);
   });
+  displayedCount = slice.length;
+  moreBtn.style.display = displayedCount < filteredData.length ? 'block' : 'none';
+}
+
+function filterData() {
+  const genre = genreFilter.value;
+  const time = timeFilter.value;
+  const keyword = searchInput.value.toLowerCase();
+  filteredData = allData.filter(item => {
+    return (!genre || item.genre === genre)
+      && (!time || item.time === time)
+      && (!keyword || item.text.toLowerCase().includes(keyword));
+  });
+  renderList(true);
 }
 
 // 初期表示
-renderList();
+filterData();
 
 // イベント
-genreFilter.addEventListener('change', renderList);
-timeFilter.addEventListener('change', renderList);
-searchInput.addEventListener('input', renderList);
+genreFilter.addEventListener('change', filterData);
+timeFilter.addEventListener('change', filterData);
+searchInput.addEventListener('input', filterData);
+moreBtn.addEventListener('click', renderList);
 </script>
 
 </body>
